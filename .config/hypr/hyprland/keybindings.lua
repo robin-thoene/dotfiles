@@ -6,6 +6,10 @@ local confVars = require("hyprland/variables")
 hl.bind(confVars.mainMod .. " + RETURN", hl.dsp.exec_cmd(confVars.terminal))
 hl.bind(confVars.mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(confVars.mainMod .. " + T", hl.dsp.exec_cmd(confVars.terminal .. " -e " .. confVars.fileManager))
+hl.bind(
+	confVars.mainMod .. " + R",
+	hl.dsp.exec_cmd(confVars.terminal .. " -e " .. confVars.notesApp .. " " .. confVars.notesDir)
+)
 hl.bind(confVars.mainMod .. " + Q", hl.dsp.exec_cmd(confVars.browser))
 hl.bind(confVars.mainMod .. " + D", hl.dsp.exec_cmd(confVars.menu))
 hl.bind(confVars.mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))

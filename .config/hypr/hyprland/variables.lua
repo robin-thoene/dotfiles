@@ -8,4 +8,6 @@ return {
 	fileManager = "yazi",
 	menu = "fuzzel",
 	browser = "firefox",
+	notesApp = "rucola",
+	notesDir = "~/Documents/notes",
 }

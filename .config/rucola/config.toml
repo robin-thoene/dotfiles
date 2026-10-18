@@ -51,4 +51,4 @@ initial_content = """
 
 #diary
 """
-title_format = "Daily note for %F"
+title_format = "%F"
