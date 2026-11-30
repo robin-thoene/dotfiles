@@ -41,6 +41,8 @@ for i = 1, 10 do
 	hl.bind(confVars.keybinds.mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
 	hl.bind(confVars.keybinds.mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
+-- Toggle between previous and current workspace
+hl.bind(confVars.keybinds.mainMod .. " + TAB", hl.dsp.focus({ workspace = "previous" }))
 -- Scratchpad
 hl.bind(confVars.keybinds.mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(confVars.keybinds.mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
@@ -71,7 +73,7 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
--- Enable movind windows with the mouse
+-- Enable moving windows with the mouse
 hl.bind("ALT + mouse:272", hl.dsp.window.drag(), { mouse = true })
 -- Zoom
 hl.bind(confVars.keybinds.mainMod .. " + SHIFT + equal", function()
