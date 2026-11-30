@@ -3,39 +3,47 @@
 local confVars = require("hyprland/variables")
 
 -- Common
-hl.bind(confVars.mainMod .. " + RETURN", hl.dsp.exec_cmd(confVars.terminal))
-hl.bind(confVars.mainMod .. " + SHIFT + Q", hl.dsp.window.close())
-hl.bind(confVars.mainMod .. " + T", hl.dsp.exec_cmd(confVars.terminal .. " -e " .. confVars.fileManager))
+hl.bind(confVars.keybinds.mainMod .. " + RETURN", hl.dsp.exec_cmd(confVars.applications.terminal))
+hl.bind(confVars.keybinds.mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(
-	confVars.mainMod .. " + R",
-	hl.dsp.exec_cmd(confVars.terminal .. " -e " .. confVars.notesApp .. " " .. confVars.notesDir)
+	confVars.keybinds.mainMod .. " + T",
+	hl.dsp.exec_cmd(confVars.applications.terminal .. " -e " .. confVars.applications.fileManager)
 )
-hl.bind(confVars.mainMod .. " + Q", hl.dsp.exec_cmd(confVars.browser))
-hl.bind(confVars.mainMod .. " + D", hl.dsp.exec_cmd(confVars.menu))
-hl.bind(confVars.mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(confVars.mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
-hl.bind(confVars.mainMod .. " + ESCAPE", hl.dsp.exec_cmd("hyprlock --no-fade-in --grace 0"))
+hl.bind(
+	confVars.keybinds.mainMod .. " + R",
+	hl.dsp.exec_cmd(
+		confVars.applications.terminal
+			.. " -e "
+			.. confVars.applications.notes.app
+			.. " "
+			.. confVars.applications.notes.dir
+	)
+)
+hl.bind(confVars.keybinds.mainMod .. " + Q", hl.dsp.exec_cmd(confVars.applications.browser))
+hl.bind(confVars.keybinds.mainMod .. " + D", hl.dsp.exec_cmd(confVars.applications.launcher))
+hl.bind(confVars.keybinds.mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(confVars.keybinds.mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+hl.bind(confVars.keybinds.mainMod .. " + ESCAPE", hl.dsp.exec_cmd("hyprlock --no-fade-in --grace 0"))
 -- Screenshot area selection to clipboard
-hl.bind(confVars.mainMod .. " + SHIFT + P", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
--- Move focus hjkl
-hl.bind(confVars.mainMod .. " + " .. confVars.left, hl.dsp.focus({ direction = "left" }))
-hl.bind(confVars.mainMod .. " + " .. confVars.right, hl.dsp.focus({ direction = "right" }))
-hl.bind(confVars.mainMod .. " + " .. confVars.up, hl.dsp.focus({ direction = "up" }))
-hl.bind(confVars.mainMod .. " + " .. confVars.down, hl.dsp.focus({ direction = "down" }))
--- Move window hjkl
-hl.bind(confVars.mainMod .. " + SHIFT + " .. confVars.left, hl.dsp.window.move({ direction = "left" }))
-hl.bind(confVars.mainMod .. " + SHIFT + " .. confVars.right, hl.dsp.window.move({ direction = "right" }))
-hl.bind(confVars.mainMod .. " + SHIFT + " .. confVars.up, hl.dsp.window.move({ direction = "up" }))
-hl.bind(confVars.mainMod .. " + SHIFT + " .. confVars.down, hl.dsp.window.move({ direction = "down" }))
+hl.bind(confVars.keybinds.mainMod .. " + SHIFT + P", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
+-- Movement bindings
+for direction, keys in pairs(confVars.keybinds.movement) do
+	for _, key in ipairs({ keys.main, keys.alt }) do
+		-- Move focus
+		hl.bind(confVars.keybinds.mainMod .. " + " .. key, hl.dsp.focus({ direction = direction }))
+		-- Move window
+		hl.bind(confVars.keybinds.mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ direction = direction }))
+	end
+end
 -- Switch workspace / move active window to workspace
 for i = 1, 10 do
 	local key = i % 10
-	hl.bind(confVars.mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(confVars.mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	hl.bind(confVars.keybinds.mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(confVars.keybinds.mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 -- Scratchpad
-hl.bind(confVars.mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(confVars.mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(confVars.keybinds.mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(confVars.keybinds.mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 -- Multimedia keys for volume, playback control and brightness
 hl.bind(
 	"XF86AudioRaiseVolume",
@@ -66,7 +74,7 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- Enable movind windows with the mouse
 hl.bind("ALT + mouse:272", hl.dsp.window.drag(), { mouse = true })
 -- Zoom
-hl.bind(confVars.mainMod .. " + SHIFT + equal", function()
+hl.bind(confVars.keybinds.mainMod .. " + SHIFT + equal", function()
 	local targetMonitor = "eDP-1"
 	local normalScale = 1.0
 	local zoomedScale = 1.5666666667
